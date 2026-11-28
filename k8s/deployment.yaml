@@ -10,11 +10,11 @@ spec:
   template:                   # the Pod recipe (ECS: task definition)
     metadata:
       labels:
-        app: tickerops        # every Pod gets this label
+        app: tickerops        # every Pod gets this label. must match the Deployment's selector above.
     spec:
       containers:
         - name: app
-          image: tickerops-app:v2
-          imagePullPolicy: Never
+          image: tickerops-app:v5
+          imagePullPolicy: Never # use the image already in minikube's docker daemon, don't try to pull from Docker Hub
           ports:
             - containerPort: 8000
