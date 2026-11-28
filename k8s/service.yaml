@@ -3,7 +3,8 @@ kind: Service
 metadata:
   name: tickerops
 spec:
-  type: NodePort          # reachable from outside the cluster (more on types later)
+  type: NodePort          # By default, a Service is only reachable from inside the cluster, from other Pods. Browser → Cluster machine node port (eg 31331) → Service (80) → Pod (8000)
+
   selector:
     app: tickerops        # send traffic to Pods with this label
   ports:
