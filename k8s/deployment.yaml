@@ -12,9 +12,33 @@ spec:
       labels:
         app: tickerops        # every Pod gets this label. must match the Deployment's selector above.
     spec:
+      securityContext:        # Pod level: applies to every container in this Pod
+        runAsNonRoot: true
+        runAsUser: 1000
       containers:
         - name: app
           image: tickerops-app:v5
           imagePullPolicy: Never # use the image already in minikube's docker daemon, don't try to pull from Docker Hub
           ports:
             - containerPort: 8000
+          
+          readinessProbe:          # can this Pod take traffic? (ECS: ALB health check)
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5       # how often it checks.
+          
+          livenessProbe:           # is it stuck? no → restart the container
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5 # wait this long after start before the first check, so the app has time to boot
+            periodSeconds: 10
+            failureThreshold: 3    # it has to fail 3 times in a row before a restart, so one slow reply doesn't kill the Pod.
+          
+          securityContext:
+            runAsNonRoot: true             # refuse to start if it would run as root
+
+            runAsUser: 1000                # appuser's ID in our image (appuser: command - docker run --rm --entrypoint id tickerops-app:v5)
+            readOnlyRootFilesystem: true   # nothing can write to the container's files
+            allowPrivilegeEscalation: false # can't gain more power than it starts with
