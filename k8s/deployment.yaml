@@ -42,3 +42,12 @@ spec:
             runAsUser: 1000                # appuser's ID in our image (appuser: command - docker run --rm --entrypoint id tickerops-app:v5)
             readOnlyRootFilesystem: true   # nothing can write to the container's files
             allowPrivilegeEscalation: false # can't gain more power than it starts with
+          
+          resources:
+            requests:            # guaranteed
+              cpu: 100m          # 100m = 0.1 of a CPU
+              memory: 128Mi
+            limits:              # maximum (ECS: cpu=256, memory=512)
+              cpu: 250m
+              memory: 512Mi
+
