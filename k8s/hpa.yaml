@@ -1,0 +1,18 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: tickerops
+spec:
+  scaleTargetRef:              # what to scale
+    apiVersion: apps/v1
+    kind: Deployment
+    name: tickerops
+  minReplicas: 2               # never fewer (ECS: min_capacity)
+  maxReplicas: 5               # never more  (ECS: max_capacity)
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50   # % of requests (ECS: target 50% CPU)
