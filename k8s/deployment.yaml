@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: tickerops
 spec:
-  replicas: 2                 # how many Pods (ECS: desired_count)
+  # replicas: 2                   # no replicas: the HPA owns the Pod count (min 2, max 5). ECS: ignore_changes = [desired_count]
   selector:
     matchLabels:
       app: tickerops          # "the Pods I manage have this label"
