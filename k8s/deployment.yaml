@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tickerops
+  namespace: tickerops-dev
 spec:
   # replicas: 2                   # no replicas: the HPA owns the Pod count (min 2, max 5). ECS: ignore_changes = [desired_count]
   selector:
@@ -11,6 +12,8 @@ spec:
     metadata:
       labels:
         app: tickerops        # every Pod gets this label. must match the Deployment's selector above.
+        env: dev
+        tier: api
     spec:
       securityContext:        # Pod level: applies to every container in this Pod
         runAsNonRoot: true
