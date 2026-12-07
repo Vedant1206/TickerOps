@@ -35,3 +35,5 @@ git pull
 git push origin --delete "$BRANCH"
 git branch -d "$BRANCH"
 git fetch --prune
+
+git branch -a
