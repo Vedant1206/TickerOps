@@ -33,3 +33,9 @@ resource "azurerm_role_assignment" "me_kv_secrets_officer" {
   role_definition_name = "Key Vault Secrets Officer"
   principal_id         = data.azurerm_client_config.current.object_id
 }
+
+resource "azurerm_user_assigned_identity" "app" {
+  name                = "tickerops-dev-app-id"
+  resource_group_name = azurerm_resource_group.resource_group.name
+  location            = azurerm_resource_group.resource_group.location
+}
