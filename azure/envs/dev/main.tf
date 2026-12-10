@@ -18,3 +18,18 @@ module "acr" {
   resource_group_name = azurerm_resource_group.resource_group.name
   location            = azurerm_resource_group.resource_group.location
 }
+
+module "keyvault" {
+  source              = "../../modules/keyvault"
+  name                = "tickerops-dev-kv-vp1206"
+  resource_group_name = azurerm_resource_group.resource_group.name
+  location            = azurerm_resource_group.resource_group.location
+}
+
+data "azurerm_client_config" "current" {}
+
+resource "azurerm_role_assignment" "me_kv_secrets_officer" {
+  scope                = module.keyvault.id
+  role_definition_name = "Key Vault Secrets Officer"
+  principal_id         = data.azurerm_client_config.current.object_id
+}
