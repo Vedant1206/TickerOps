@@ -51,3 +51,11 @@ resource "azurerm_role_assignment" "app_kv_secrets_user" {
   role_definition_name = "Key Vault Secrets User"
   principal_id         = azurerm_user_assigned_identity.app.principal_id
 }
+
+module "aks" {
+  source              = "../../modules/aks"
+  name                = "tickerops-dev-aks"
+  resource_group_name = azurerm_resource_group.resource_group.name
+  location            = azurerm_resource_group.resource_group.location
+  subnet_id           = module.network.aks_subnet_id
+}
