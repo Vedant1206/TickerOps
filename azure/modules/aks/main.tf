@@ -5,6 +5,12 @@ resource "azurerm_kubernetes_cluster" "main" {
   dns_prefix          = var.name
   sku_tier            = "Free"
 
+  # The cluster can hand out ID cards to Pods
+  oidc_issuer_enabled = true
+
+  # A Pod can swap that card for the app badge/ simlar to ECS task role
+  workload_identity_enabled = true
+
   default_node_pool {
     name           = "system"
     node_count     = 1
@@ -24,5 +30,10 @@ resource "azurerm_kubernetes_cluster" "main" {
   }
   node_provisioning_profile {
     mode = "Manual"
+  }
+
+  # Installs the CSI(Container Storage Interface) driver, which fetches secrets from Key Vault. It's a standard way to plug outside storage into a Pod as files.
+  key_vault_secrets_provider {
+    secret_rotation_enabled = false
   }
 }
