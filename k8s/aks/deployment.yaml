@@ -14,10 +14,19 @@ spec:
         app: tickerops        # every Pod gets this label. must match the Deployment's selector above.
         env: dev
         tier: api
+        azure.workload.identity/use: "true"
     spec:
+      serviceAccountName: tickerops-app
       securityContext:        # Pod level: applies to every container in this Pod
         runAsNonRoot: true
-        runAsUser: 1000
+        runAsUser: 1000  
+      volumes: 
+        - name: kv-secrets
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: tickerops-kv
       containers:
         - name: app
           image: tickeropsdevvp1206.azurecr.io/tickerops-app:v5
@@ -59,5 +68,8 @@ spec:
                 name: tickerops-config   # load every key in it as an env var
             - secretRef:
                 name: tickerops-secret   # load every key in the Secret as an env var
-
-
+                optional: true              # if the Secret doesn't exist, don't fail the Pod
+          volumeMounts:
+            - name: kv-secrets
+              mountPath: /mnt/secrets
+              readOnly: true
