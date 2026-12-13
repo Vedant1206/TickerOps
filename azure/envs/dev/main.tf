@@ -51,6 +51,13 @@ resource "azurerm_role_assignment" "app_kv_secrets_user" {
   role_definition_name = "Key Vault Secrets User"
   principal_id         = azurerm_user_assigned_identity.app.principal_id
 }
+resource "azurerm_federated_identity_credential" "app" {
+  name                      = "tickerops-dev-app-fic"
+  user_assigned_identity_id = azurerm_user_assigned_identity.app.id
+  issuer                    = module.aks.oidc_issuer_url
+  subject                   = "system:serviceaccount:tickerops-dev:tickerops-app"
+  audience                  = ["api://AzureADTokenExchange"]
+}
 
 module "aks" {
   source              = "../../modules/aks"
