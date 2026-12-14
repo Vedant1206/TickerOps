@@ -13,7 +13,7 @@ resource "azurerm_kubernetes_cluster" "main" {
 
   default_node_pool {
     name           = "system"
-    node_count     = 1
+    node_count     = 2
     vm_size        = "Standard_D2als_v7"
     vnet_subnet_id = var.subnet_id
   }
@@ -40,5 +40,11 @@ resource "azurerm_kubernetes_cluster" "main" {
   # Operations Management Suite now called container insights. It can be used to monitor the cluster and the containers running on it.
   oms_agent {
     log_analytics_workspace_id = var.log_analytics_workspace_id
+  }
+
+  # Azure's managed NGINX ingress controller ("application routing")
+  # no custom domain name for now. It's required, so we pass an empty list.
+  web_app_routing {
+    dns_zone_ids = []
   }
 }
