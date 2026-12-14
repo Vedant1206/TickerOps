@@ -16,3 +16,8 @@ variable "subnet_id" {
   type        = string
   description = "ID of the subnet where the AKS cluster will be deployed"
 }
+
+variable "log_analytics_workspace_id" {
+  type        = string
+  description = "Workspace where AKS sends logs"
+}
