@@ -29,7 +29,7 @@ spec:
               secretProviderClass: tickerops-kv
       containers:
         - name: app
-          image: tickeropsdevvp1206.azurecr.io/tickerops-app:v5
+          image: tickeropsdevvp1206.azurecr.io/tickerops-app:${TAG}
           # imagePullPolicy: Never # use the image already in minikube's docker daemon, don't try to pull from Docker Hub
           ports:
             - containerPort: 8000
