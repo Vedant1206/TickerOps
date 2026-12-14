@@ -4,7 +4,7 @@ metadata:
   name: tickerops
   namespace: tickerops-dev
 spec:
-  type: LoadBalancer          # By default, a Service is only reachable from inside the cluster, from other Pods. Browser → Cluster machine node port (eg 31331) → Service (80) → Pod (8000)
+  type: ClusterIP          # By default, a Service is only reachable from inside the cluster, from other Pods. Browser → Cluster machine node port (eg 31331) → Service (80) → Pod (8000)
 
   selector:
     app: tickerops        # send traffic to Pods with this label
