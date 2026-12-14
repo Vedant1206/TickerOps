@@ -1,0 +1,22 @@
+#!/bin/bash
+set -e
+
+export TAG=$(git log -1 --format=%h -- app/)
+
+terraform -chdir=azure/envs/dev apply -target=module.acr
+
+./scripts/azure/build-push.sh
+
+terraform -chdir=azure/envs/dev apply
+
+export CLIENT_ID=$(terraform -chdir=azure/envs/dev output -raw app_client_id)
+export TENANT_ID=$(terraform -chdir=azure/envs/dev output -raw tenant_id)
+
+az aks get-credentials --resource-group tickerops-dev-rg --name tickerops-dev-aks --overwrite-existing
+
+kubectl apply -f k8s/namespace.yaml -f k8s/configmap.yaml -f k8s/hpa.yaml
+
+for f in k8s/aks/*.yaml; do
+  # read file f, and swap ${CLIENT_ID} etc. for the real values
+  envsubst < "$f" | kubectl apply -f -
+done
