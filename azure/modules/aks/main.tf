@@ -36,4 +36,9 @@ resource "azurerm_kubernetes_cluster" "main" {
   key_vault_secrets_provider {
     secret_rotation_enabled = false
   }
+  # Installs the monitoring agent on the node. It collects container logs and sends them to the workspace.
+  # Operations Management Suite now called container insights. It can be used to monitor the cluster and the containers running on it.
+  oms_agent {
+    log_analytics_workspace_id = var.log_analytics_workspace_id
+  }
 }

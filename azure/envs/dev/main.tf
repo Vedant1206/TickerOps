@@ -60,15 +60,25 @@ resource "azurerm_federated_identity_credential" "app" {
 }
 
 module "aks" {
-  source              = "../../modules/aks"
-  name                = "tickerops-dev-aks"
-  resource_group_name = azurerm_resource_group.resource_group.name
-  location            = azurerm_resource_group.resource_group.location
-  subnet_id           = module.network.aks_subnet_id
+  source                     = "../../modules/aks"
+  name                       = "tickerops-dev-aks"
+  resource_group_name        = azurerm_resource_group.resource_group.name
+  location                   = azurerm_resource_group.resource_group.location
+  subnet_id                  = module.network.aks_subnet_id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
 }
 
 resource "azurerm_role_assignment" "aks_acr_pull" {
   scope                = module.acr.id
   role_definition_name = "AcrPull"
   principal_id         = module.aks.kubelet_object_id
+}
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "tickerops-dev-law"
+  location            = azurerm_resource_group.resource_group.location
+  resource_group_name = azurerm_resource_group.resource_group.name
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
 }
