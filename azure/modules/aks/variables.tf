@@ -21,3 +21,8 @@ variable "log_analytics_workspace_id" {
   type        = string
   description = "Workspace where AKS sends logs"
 }
+
+variable "tenant_id" {
+  description = "Entra tenant whose users can log in to kubectl"
+  type        = string
+}

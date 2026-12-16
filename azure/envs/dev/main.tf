@@ -66,7 +66,7 @@ module "aks" {
   location                   = azurerm_resource_group.resource_group.location
   subnet_id                  = module.network.aks_subnet_id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
-
+  tenant_id                  = data.azurerm_client_config.current.tenant_id
 }
 
 resource "azurerm_role_assignment" "aks_acr_pull" {

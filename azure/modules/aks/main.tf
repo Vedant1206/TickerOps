@@ -47,4 +47,10 @@ resource "azurerm_kubernetes_cluster" "main" {
   web_app_routing {
     dns_zone_ids = []
   }
+
+  # kubectl users log in with their Entra ID account
+  azure_active_directory_role_based_access_control {
+    azure_rbac_enabled = false
+    tenant_id          = var.tenant_id
+  }
 }
