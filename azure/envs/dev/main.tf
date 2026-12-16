@@ -34,6 +34,13 @@ resource "azurerm_role_assignment" "me_kv_secrets_officer" {
   principal_id         = data.azurerm_client_config.current.object_id
 }
 
+# Entra group: everyone in it is admin on the AKS cluster
+resource "azuread_group" "aks_admins" {
+  display_name     = "tickerops-dev-aks-admins"
+  security_enabled = true
+  members          = [data.azurerm_client_config.current.object_id]
+}
+
 resource "azurerm_user_assigned_identity" "app" {
   name                = "tickerops-dev-app-id"
   resource_group_name = azurerm_resource_group.resource_group.name
@@ -67,6 +74,7 @@ module "aks" {
   subnet_id                  = module.network.aks_subnet_id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
   tenant_id                  = data.azurerm_client_config.current.tenant_id
+  admin_group_object_ids     = [azuread_group.aks_admins.object_id]
 }
 
 resource "azurerm_role_assignment" "aks_acr_pull" {
