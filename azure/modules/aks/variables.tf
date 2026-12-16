@@ -21,3 +21,13 @@ variable "log_analytics_workspace_id" {
   type        = string
   description = "Workspace where AKS sends logs"
 }
+
+variable "tenant_id" {
+  description = "Entra tenant whose users can log in to kubectl"
+  type        = string
+}
+
+variable "admin_group_object_ids" {
+  description = "Entra groups whose members are cluster admin"
+  type        = list(string)
+}
