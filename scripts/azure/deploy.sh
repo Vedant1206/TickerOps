@@ -21,9 +21,13 @@ done
 
 az aks get-credentials --resource-group tickerops-dev-rg --name tickerops-dev-aks --overwrite-existing
 
-kubectl apply -f k8s/namespace.yaml -f k8s/configmap.yaml -f k8s/hpa.yaml
+kubectl apply -f k8s/aks/namespaces.yaml -f k8s/configmap.yaml -f k8s/hpa.yaml
 
 for f in k8s/aks/*.yaml; do
+  if [ "$f" = "k8s/aks/namespaces.yaml" ]; then
+    continue
+  fi
+
   # read file f, and swap ${CLIENT_ID} etc. for the real values
   envsubst < "$f" | kubectl apply -f -
 done
