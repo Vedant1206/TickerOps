@@ -65,9 +65,13 @@ resource "azurerm_kubernetes_cluster_node_pool" "apps" {
   name                  = "apps"
   kubernetes_cluster_id = azurerm_kubernetes_cluster.main.id
   vm_size               = "Standard_D2als_v7"
-  node_count            = 1
-  mode                  = "User"
-  vnet_subnet_id        = var.subnet_id
+  
+  # autoscaler: Azure adds/removes nodes in this pool by itself
+  auto_scaling_enabled = true
+  min_count            = 0 # no app Pods → no node → no cost
+  max_count            = 1 # 4 vCPU quota: system 1 + apps 1
+  mode                 = "User"
+  vnet_subnet_id       = var.subnet_id
 
   upgrade_settings {
     max_surge = "10%"
