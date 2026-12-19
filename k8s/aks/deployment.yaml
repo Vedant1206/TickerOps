@@ -17,6 +17,8 @@ spec:
         azure.workload.identity/use: "true"
     spec:
       serviceAccountName: tickerops-app
+      nodeSelector:
+        kubernetes.azure.com/agentpool: apps   # only run on nodes in the "apps" pool
       securityContext:        # Pod level: applies to every container in this Pod
         runAsNonRoot: true
         runAsUser: 1000  
