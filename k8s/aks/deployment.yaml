@@ -17,8 +17,13 @@ spec:
         azure.workload.identity/use: "true"
     spec:
       serviceAccountName: tickerops-app
-      nodeSelector:
-        kubernetes.azure.com/agentpool: apps   # only run on nodes in the "apps" pool
+      topologySpreadConstraints:
+        - maxSkew: 1                           # nodes may differ by at most 1 Pod
+          topologyKey: kubernetes.io/hostname  # spread by node name = one group per node
+          whenUnsatisfiable: DoNotSchedule     # can't spread → Pod waits (Pending)
+          labelSelector:
+            matchLabels:
+              app: tickerops                   # count only our app's Pods
       securityContext:        # Pod level: applies to every container in this Pod
         runAsNonRoot: true
         runAsUser: 1000  

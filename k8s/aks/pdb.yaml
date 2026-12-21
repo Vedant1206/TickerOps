@@ -1,0 +1,10 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tickerops
+  namespace: tickerops-dev
+spec:
+  minAvailable: 1        # always keep at least 1 app Pod running
+  selector:
+    matchLabels:
+      app: tickerops     # which Pods this protects (same label as deployment.yaml)
