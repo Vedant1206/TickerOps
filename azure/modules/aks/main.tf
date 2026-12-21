@@ -13,7 +13,7 @@ resource "azurerm_kubernetes_cluster" "main" {
 
   default_node_pool {
     name           = "system"
-    node_count     = 1
+    node_count     = 2
     vm_size        = "Standard_D2als_v7"
     vnet_subnet_id = var.subnet_id
     # extra node added during an upgrade (Azure's default)
@@ -60,20 +60,3 @@ resource "azurerm_kubernetes_cluster" "main" {
   }
 }
 
-# Second node pool, only for our app. The system pool keeps Azure's own Pods.
-resource "azurerm_kubernetes_cluster_node_pool" "apps" {
-  name                  = "apps"
-  kubernetes_cluster_id = azurerm_kubernetes_cluster.main.id
-  vm_size               = "Standard_D2als_v7"
-  
-  # autoscaler: Azure adds/removes nodes in this pool by itself
-  auto_scaling_enabled = true
-  min_count            = 0 # no app Pods → no node → no cost
-  max_count            = 1 # 4 vCPU quota: system 1 + apps 1
-  mode                 = "User"
-  vnet_subnet_id       = var.subnet_id
-
-  upgrade_settings {
-    max_surge = "10%"
-  }
-}
