@@ -23,7 +23,15 @@ resource "azurerm_traffic_manager_profile" "main" {
 resource "azurerm_traffic_manager_external_endpoint" "aks" {
   name       = "aks"
   profile_id = azurerm_traffic_manager_profile.main.id
-  target     = var.aks_ingress_ip                 # NGINX public IP
-  priority   = 1                                  # 1 = use this first
-  count      = var.aks_ingress_ip == null ? 0 : 1 # no IP → skip this endpoint
+  target     = "tickerops-dev-vp1206.canadacentral.cloudapp.azure.com" # NGINX DNS name (nginx-controller.yaml)
+  priority   = 20                                                      # 1 = use this first
+}
+
+# Endpoint 2: AWS (ALB) = the backup cloud
+resource "azurerm_traffic_manager_external_endpoint" "aws" {
+  count      = var.aws_alb_dns == null ? 0 : 1 # AWS not up → skip this endpoint
+  name       = "aws"
+  profile_id = azurerm_traffic_manager_profile.main.id
+  target     = var.aws_alb_dns # ALB DNS name
+  priority   = 10              # 2 = only used when priority 1 is down
 }

@@ -1,5 +1,5 @@
-variable "aks_ingress_ip" {
-  description = "Public IP of NGINX in AKS (kubectl get svc -n app-routing-system nginx)"
+variable "aws_alb_dns" {
+  description = "AWS ALB DNS name (terraform -chdir=envs/dev output -raw alb_dns_name)"
   type        = string
-  default     = null # empty on first deploy (NGINX has no IP yet)
+  default     = null # empty when AWS is down
 }
