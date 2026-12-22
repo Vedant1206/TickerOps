@@ -10,6 +10,7 @@ resource "azurerm_kubernetes_cluster" "main" {
 
   # A Pod can swap that card for the app badge/ simlar to ECS task role
   workload_identity_enabled = true
+  kubernetes_version        = "1.37.2" # control plane version (upgrade = change this number)
 
   default_node_pool {
     name           = "system"

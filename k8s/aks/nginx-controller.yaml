@@ -1,0 +1,9 @@
+apiVersion: approuting.kubernetes.azure.com/v1alpha1
+kind: NginxIngressController
+metadata:
+  name: default                       # the NGINX that AKS app routing already made
+spec:
+  ingressClassName: webapprouting.kubernetes.azure.com
+  controllerNamePrefix: nginx
+  loadBalancerAnnotations:
+    service.beta.kubernetes.io/azure-dns-label-name: tickerops-dev-vp1206   # → tickerops-dev-vp1206.canadacentral.cloudapp.azure.com
