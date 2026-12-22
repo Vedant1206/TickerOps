@@ -12,3 +12,4 @@ docs/cli-cheatsheet.md
 __pycache__
 docs/revision-notes-docker-k8s.md
 app/data/
+radar/data/

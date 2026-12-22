@@ -1,0 +1,32 @@
+symbol,provider_symbol,name,exchange,currency,asset_type,underlying_symbol
+NVDA,NVDA,NVIDIA Corporation,NASDAQ,USD,stock,
+MU,MU,Micron Technology,NASDAQ,USD,stock,
+AVGO,AVGO,Broadcom,NASDAQ,USD,stock,
+GOOG,GOOG,Alphabet,NASDAQ,USD,stock,
+NBIS,NBIS,Nebius Group,NASDAQ,USD,stock,
+NFLX,NFLX,Netflix,NASDAQ,USD,stock,
+LRCX,LRCX,Lam Research,NASDAQ,USD,stock,
+ASML,ASML,ASML Holding,NASDAQ,USD,stock,
+META,META,Meta Platforms,NASDAQ,USD,stock,
+GEV,GEV,GE Vernova,NYSE,USD,stock,
+TSM,TSM,Taiwan Semiconductor,NYSE,USD,stock,
+SPY,SPY,SPDR S&P 500 ETF,NYSE_ARCA,USD,etf,
+SPMO,SPMO,Invesco S&P 500 Momentum ETF,NYSE_ARCA,USD,etf,
+QQQ,QQQ,Invesco QQQ Trust,NASDAQ,USD,etf,
+SMH,SMH,VanEck Semiconductor ETF,NASDAQ,USD,etf,
+VIX,^VIX,CBOE Volatility Index,CBOE,USD,index,
+NVDA,NVDA.NE,NVIDIA CDR,CBOE_CA,CAD,cdr,NVDA
+MU,MU.NE,Micron CDR,CBOE_CA,CAD,cdr,MU
+AVGO,AVGO.NE,Broadcom CDR,CBOE_CA,CAD,cdr,AVGO
+GOOG,GOOG.NE,Alphabet CDR,CBOE_CA,CAD,cdr,GOOG
+NBIS,NBIS.NE,Nebius CDR,CBOE_CA,CAD,cdr,NBIS
+NFLX,NFLX.NE,Netflix CDR,CBOE_CA,CAD,cdr,NFLX
+LRCX,LRCX.NE,Lam Research CDR,CBOE_CA,CAD,cdr,LRCX
+ASML,ASML.NE,ASML CDR,CBOE_CA,CAD,cdr,ASML
+GEV,GEV.NE,GE Vernova CDR,CBOE_CA,CAD,cdr,GEV
+ANTH,ANTH.NE,Anthropic CDR,CBOE_CA,CAD,cdr,
+XUU,XUU.TO,iShares Core S&P US Total Market ETF,TSX,CAD,etf,
+XIC,XIC.TO,iShares Core S&P/TSX Composite ETF,TSX,CAD,etf,
+XEC,XEC.TO,iShares Core MSCI Emerging Markets ETF,TSX,CAD,etf,
+XEF,XEF.TO,iShares Core MSCI EAFE ETF,TSX,CAD,etf,
+FID,FID.NE,Franklin FTSE India ETF,CBOE_CA,CAD,etf,
