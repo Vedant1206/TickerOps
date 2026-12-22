@@ -13,6 +13,7 @@ Date: 2026-11-07. Times are local (EST).
 | 3 | Break the health check | Changed the target group health check path from `/` to `/broken` in the console | Targets unhealthy → alarm email | Both targets unhealthy (404). Alarm email after ~4 min. Site stayed up (ALB fails open). ECS kept replacing tasks that failed the same check | Needed a fix (see drift drill) |
 | 4 | Drift drill | Ran `terraform plan` with the console change still in place, then `terraform apply` | Plan shows the drift, apply fixes it | Plan showed only `path "/broken" -> "/"` (0 add, 1 change, 0 destroy). Apply took 1 s. Alarm went ALARM → OK 8 min after it fired | ~4 min after apply |
 | 5 | Zero tasks | Set desired tasks to 0 in the console, then `ab -t 180 -c 5` | ALB returns 503 → 5xx alarm | 16,950 of 16,950 requests got 503 from the ALB itself (`Server: awselb/2.0`). 5xx alarm email after ~5 min. Unhealthy-hosts alarm stayed quiet. Autoscaling did not bring tasks back | Manual fix (desired tasks → 2) |
+| 6 | DR failover to Azure | ECS desired tasks → 0 (CLI), then back to 2 | Traffic Manager marks AWS down → DNS answers AKS → back to AWS after fix | AWS endpoint Degraded ~36 s after the change (10 s checks × 2 failures). trafficmanager.net answered AKS (hostname tickerops-…). After desired 2: tasks healthy, AWS Online, trafficmanager.net back to ECS (ip-10-0-11-204) | ~2 min (tasks start + health checks + 30 s DNS TTL) |
 
 ## Details
 
