@@ -1,0 +1,4 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tickerops-dev        # the base = dev; each overlay renames it (prod → tickerops-prod)
