@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tickerops-config     # which object to change
+  namespace: tickerops-dev   # its namespace in the base
+data:
+  APP_ENV: prod              # base says dev

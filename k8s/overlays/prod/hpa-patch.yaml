@@ -1,0 +1,7 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: tickerops            # which object to change (kind + name + namespace)
+  namespace: tickerops-dev   # its namespace in the base
+spec:
+  minReplicas: 3             # base says 2
