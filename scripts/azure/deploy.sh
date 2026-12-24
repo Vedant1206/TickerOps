@@ -22,4 +22,4 @@ done
 az aks get-credentials --resource-group tickerops-dev-rg --name tickerops-dev-aks --overwrite-existing
 
 # build the base (all 10 files) → swap ${CLIENT_ID} ${TENANT_ID} ${TAG} → apply
-kubectl kustomize k8s/base | envsubst | kubectl apply -f -
+kubectl kustomize k8s/overlays/dev | envsubst | kubectl apply -f -
