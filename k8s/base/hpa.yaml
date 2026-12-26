@@ -9,7 +9,7 @@ spec:
     kind: Deployment
     name: tickerops
   minReplicas: 2               # never fewer (ECS: min_capacity)
-  maxReplicas: 5               # never more  (ECS: max_capacity)
+  maxReplicas: 6               # never more  (ECS: max_capacity)
   metrics:
     - type: Resource
       resource:
