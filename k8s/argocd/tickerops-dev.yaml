@@ -36,4 +36,5 @@ spec:
     server: https://kubernetes.default.svc   # = this same cluster
     namespace: tickerops-dev
   syncPolicy:
-    automated: {}                      # Git changes → applied on their own (selfHeal comes in AZ46)
+    automated:
+      selfHeal: true                   # manual kubectl change → ArgoCD puts Git's version back (AZ46)
