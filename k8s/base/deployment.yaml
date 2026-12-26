@@ -36,7 +36,7 @@ spec:
               secretProviderClass: tickerops-kv
       containers:
         - name: app
-          image: tickeropsdevvp1206.azurecr.io/tickerops-app:${TAG}
+          image: tickeropsdevvp1206.azurecr.io/tickerops-app:latest   # real tag (git hash) is set by ArgoCD: k8s/argocd/tickerops-dev.yaml
           # imagePullPolicy: Never # use the image already in minikube's docker daemon, don't try to pull from Docker Hub
           ports:
             - containerPort: 8000
