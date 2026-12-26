@@ -1,0 +1,39 @@
+# ArgoCD Application: "keep tickerops-dev in the cluster = k8s/overlays/dev on the dev branch"
+# Applied by deploy.sh with envsubst (fills ${TAG} ${CLIENT_ID} ${TENANT_ID}). Never applied as-is.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tickerops-dev
+  namespace: argocd                    # Applications always live in ArgoCD's namespace
+spec:
+  project: default                     # ArgoCD's built-in project (no limits)
+  source:
+    repoURL: https://github.com/Vedant1206/TickerOps.git   # public repo → no key needed
+    targetRevision: dev                # the branch to watch
+    path: k8s/overlays/dev             # the folder to build with Kustomize
+    kustomize:
+      images:
+        - tickeropsdevvp1206.azurecr.io/tickerops-app:${TAG}   # replaces :latest in deployment.yaml:39
+      patches:                         # values that change on every deploy, so not in Git
+        - target:
+            kind: ServiceAccount
+            name: tickerops-app
+          patch: |-
+            - op: replace
+              path: /metadata/annotations/azure.workload.identity~1client-id
+              value: "${CLIENT_ID}"
+        - target:
+            kind: SecretProviderClass
+            name: tickerops-kv
+          patch: |-
+            - op: replace
+              path: /spec/parameters/clientID
+              value: "${CLIENT_ID}"
+            - op: replace
+              path: /spec/parameters/tenantId
+              value: "${TENANT_ID}"
+  destination:
+    server: https://kubernetes.default.svc   # = this same cluster
+    namespace: tickerops-dev
+  syncPolicy:
+    automated: {}                      # Git changes → applied on their own (selfHeal comes in AZ46)

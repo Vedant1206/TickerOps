@@ -21,5 +21,12 @@ done
 
 az aks get-credentials --resource-group tickerops-dev-rg --name tickerops-dev-aks --overwrite-existing
 
-# build the base (all 10 files) → swap ${CLIENT_ID} ${TENANT_ID} ${TAG} → apply
-kubectl kustomize k8s/overlays/dev | envsubst | kubectl apply -f -
+# install ArgoCD (pinned version) into its own namespace
+kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
+
+# wait until Kubernetes knows the new "Application" type (fresh installs need a few seconds)
+kubectl wait --for=condition=Established crd/applications.argoproj.io --timeout=60s
+
+# give ArgoCD the instruction card, with ${TAG} ${CLIENT_ID} ${TENANT_ID} filled in → ArgoCD deploys the app
+envsubst < k8s/argocd/tickerops-dev.yaml | kubectl apply -f -
